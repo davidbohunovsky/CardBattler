@@ -15,8 +15,8 @@ public class Card : MonoBehaviour
    
     
     [Header("Config")]
-    [SerializeField] private float _hoverScale = 2f;
-    [SerializeField] private float _hoverOffset = 0.5f;
+    [SerializeField] private float _hoverScale = 1.5f;
+    [SerializeField] private float _hoverOffset = 2f;
     
     private Collider2D _cardCollider;
     private SortingGroup _sortingGroup;
@@ -67,7 +67,6 @@ public class Card : MonoBehaviour
     {
         if (_isBeingDragged) return;
         
-        Debug.Log("Mouse enter");
         _sortingGroup.sortingOrder += 10;
         transform.localScale = _originalScale * _hoverScale;
         transform.localPosition += new Vector3(0, _hoverOffset, 0);
@@ -77,7 +76,6 @@ public class Card : MonoBehaviour
     {
         if (_isBeingDragged) return;
         
-        Debug.Log("Mouse exit");
         _sortingGroup.sortingOrder = _originalSortingGroup;
         transform.localScale = _originalScale;
         transform.localPosition = _originalPosition;
@@ -95,7 +93,6 @@ public class Card : MonoBehaviour
 
     private void OnMouseUp()
     {
-        Debug.Log("Mouse Up");
         _isBeingDragged = false;
         _sortingGroup.sortingOrder = _originalSortingGroup;
         transform.localScale = _originalScale;

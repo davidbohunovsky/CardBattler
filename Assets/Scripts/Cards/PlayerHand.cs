@@ -31,6 +31,7 @@ public class PlayerHand : MonoBehaviour
       Destroy(card.gameObject);
 
       RepositionCards();
+      PlayerEvents.CardPlayed(card.CardData);
    }
    
    public void DrawNextCard()

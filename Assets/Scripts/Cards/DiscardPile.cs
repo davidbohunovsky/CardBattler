@@ -13,7 +13,6 @@ public class DiscardPile : MonoBehaviour
 
     public void DiscardCard(CardData card)
     {
-        Debug.Log($"Discarding card: {card}");
         _discardPile.Add(card);
         
         var discardedCard = Instantiate(_cardBackPrefab, transform);
