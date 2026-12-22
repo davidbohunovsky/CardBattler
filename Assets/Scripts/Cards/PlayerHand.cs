@@ -5,6 +5,9 @@ using UnityEngine;
 public class PlayerHand : MonoBehaviour
 {
    [SerializeField] private Deck _deck = null;
+   [SerializeField] private DiscardPile _discardPile = null;
+   
+   [Space(10)]
    [SerializeField] private Card _cardPrefab = null;
    [SerializeField] private Transform[] _cardSlots;
    
@@ -21,10 +24,19 @@ public class PlayerHand : MonoBehaviour
       }
    }
 
+   public void PlayCard(Card card)
+   {
+      _cardsInHand.Remove(card);
+      _discardPile.DiscardCard(card.CardData);
+      Destroy(card.gameObject);
+
+      RepositionCards();
+   }
+   
    public void DrawNextCard()
    {
       if (_cardSlots == null) return;
-      if (-_cardsInHand.Count >= _cardSlots.Length) return;
+      if (_cardsInHand.Count >= _cardSlots.Length) return;
       
       var cardData = _deck.DrawCard();
       if (cardData == null) return; // Empty deck
@@ -35,5 +47,14 @@ public class PlayerHand : MonoBehaviour
       newCard.LoadCardData(cardData);
       _cardsInHand.Add(newCard);
       _cardsInHand[nextSlotIndex].transform.SetParent(_cardSlots[nextSlotIndex]);
+   }
+
+   private void RepositionCards()
+   {
+      for (int i = 0; i < _cardsInHand.Count; i++)
+      {
+         _cardsInHand[i].transform.SetParent(_cardSlots[i]);
+         _cardsInHand[i].transform.position = _cardSlots[i].position;
+      }
    }
 }

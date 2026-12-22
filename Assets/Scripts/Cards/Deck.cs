@@ -6,6 +6,7 @@ public class Deck : MonoBehaviour
 {
    private const float DECK_VERTICAL_SPACING = 0.1f;
    
+   [SerializeField] private PlayerHand _playerHand;
    [SerializeField] private GameObject _cardBackPrefab;
    
    [Header("Config")] 
@@ -16,6 +17,18 @@ public class Deck : MonoBehaviour
       DrawDeckVisuals();
    }
 
+   public void Shuffle()
+   {
+      for (int i = 0; i < _drawPile.Count; i++)
+      {
+         var cardData = _drawPile[i];
+         // Fisher-Yates Shuffle
+         var randomIndex = UnityEngine.Random.Range(i, _drawPile.Count);
+         _drawPile[i] = _drawPile[randomIndex];
+         _drawPile[randomIndex] = cardData;
+      }
+   }
+   
    public CardData DrawCard()
    {
       if (_drawPile.Count <= 0) return null;
@@ -34,5 +47,13 @@ public class Deck : MonoBehaviour
          var newCardBack = Instantiate(_cardBackPrefab, transform);
          newCardBack.transform.localPosition = new Vector3(0f, -i * DECK_VERTICAL_SPACING, 0f);
       }
+   }
+
+   private void OnMouseDown()
+   {
+      if(_drawPile.Count <= 0) 
+         return;
+      
+      _playerHand.DrawNextCard();
    }
 }
