@@ -6,11 +6,20 @@ using UnityEngine.SceneManagement;
 
 public class GameManager : Singleton<GameManager>
 {
+    [SerializeField] private GameObject _gameResult;
     [SerializeField] private TextMeshProUGUI _gameResultText;
     
     [Header("Config")]
     [SerializeField] private float _transitionDelay;
     
+    public bool IsGameActive { get; private set; }
+    
+    protected override void Awake()
+    {
+        base.Awake();
+        IsGameActive = true;
+    }
+
     private void OnEnable()
     {
         EnemyEvents.OnEnemyDeath += HandleEnemyDeath;
@@ -20,13 +29,17 @@ public class GameManager : Singleton<GameManager>
 
     private void HandleEnemyDeath()
     {
+        _gameResult.SetActive(true);
         _gameResultText.text = "VICTORY";
+        IsGameActive = false;
         StartCoroutine(Restart());
     }
 
     private void HandlePlayerDeath()
     {
+        _gameResult.SetActive(true);
         _gameResultText.text = "GAME OVER";
+        IsGameActive = false;
         StartCoroutine(Restart());
     }
     

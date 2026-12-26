@@ -51,6 +51,9 @@ public class DiscardPile : MonoBehaviour
     
     private void OnMouseDown()
     {
+        if (!TurnSystem.Instance.ActionAvailable || _discardPile.Count <= 0)
+            return;
+            
         PlayerEvents.ReshuffleRequested();
         _deck.ReshuffleFromDiscardPile();
     }

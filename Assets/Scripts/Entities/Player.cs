@@ -81,10 +81,10 @@ public class Player : MonoBehaviour
             yield return null;
         }
 
-        _animationController.Play("Attack");
+        _animationController.Play(card.AnimationString);
         EnemyEvents.EnemyHit(card);
         
-        yield return new WaitForSeconds(0.75f);
+        yield return new WaitForSeconds(1f);
         
         timeElapsed = 0f;
         
