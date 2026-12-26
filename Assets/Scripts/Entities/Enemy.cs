@@ -46,6 +46,7 @@ public class Enemy : MonoBehaviour
     private void InvokeDeath()
     {
         _animationController.Play("Death");
+        EnemyEvents.EnemyDeath();
     }
     
     

@@ -92,7 +92,7 @@ public class Card : MonoBehaviour
     }
 
     private void OnMouseUp()
-    {
+    {   
         _isBeingDragged = false;
         _sortingGroup.sortingOrder = _originalSortingGroup;
         transform.localScale = _originalScale;

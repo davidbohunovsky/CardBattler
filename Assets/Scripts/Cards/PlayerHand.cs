@@ -28,7 +28,11 @@ public class PlayerHand : MonoBehaviour
    {
       TurnEvents.OnPlayerTurnStart += EnableHand;
       TurnEvents.OnPlayerTurnEnd += DisableHand;
+
+      PlayerEvents.OnCardDrawRequested += DrawNextCard;
    }
+
+
 
    private void EnableHand()
    {
@@ -50,6 +54,8 @@ public class PlayerHand : MonoBehaviour
    {
       TurnEvents.OnPlayerTurnStart -= EnableHand;
       TurnEvents.OnPlayerTurnEnd -= DisableHand;
+      
+      PlayerEvents.OnCardDrawRequested -= DrawNextCard;
    }
 
    public void PlayCard(Card card)
@@ -76,6 +82,10 @@ public class PlayerHand : MonoBehaviour
       newCard.LoadCardData(cardData);
       _cardsInHand.Add(newCard);
       _cardsInHand[nextSlotIndex].transform.SetParent(_cardSlots[nextSlotIndex]);
+      
+      // Fixed racing issue when last drawn card was Interactable
+      if(!TurnSystem.Instance.ActionAvailable)
+         newCard.SetInteractable(false);
    }
 
    private void RepositionCards()

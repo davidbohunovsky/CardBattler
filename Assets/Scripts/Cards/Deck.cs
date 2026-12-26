@@ -6,14 +6,15 @@ public class Deck : MonoBehaviour
 {
    private const float DECK_VERTICAL_SPACING = 0.1f;
    
-   [SerializeField] private PlayerHand _playerHand;
    [SerializeField] private GameObject _cardBackPrefab;
+   [SerializeField] private DiscardPile _discardPile;
    
    [Header("Config")] 
    [SerializeField] private List<CardData> _drawPile;
    
    private void Start()
    {
+      Shuffle();
       DrawDeckVisuals();
    }
 
@@ -28,6 +29,13 @@ public class Deck : MonoBehaviour
          _drawPile[randomIndex] = cardData;
       }
    }
+
+   public void ReshuffleFromDiscardPile()
+   {
+      _discardPile.MoveCardsToDeck(_drawPile);
+      Shuffle();
+      DrawDeckVisuals();
+   }
    
    public CardData DrawCard()
    {
@@ -37,14 +45,26 @@ public class Deck : MonoBehaviour
       var topIndex = _drawPile.Count - 1;
       var cardData = _drawPile[topIndex];
       _drawPile.RemoveAt(topIndex);
+      DrawDeckVisuals();
       return cardData;
    }
 
    private void DrawDeckVisuals()
    {
+      foreach (Transform child in transform)
+      {
+         Destroy(child.gameObject);
+      }
+      
       for (var i = 0; i < _drawPile.Count; i++)
       {
          var newCardBack = Instantiate(_cardBackPrefab, transform);
+         var renderer = newCardBack.GetComponent<SpriteRenderer>();
+         if (renderer != null)
+         {
+            renderer.sortingOrder = i;
+         }
+         
          newCardBack.transform.localPosition = new Vector3(0f, -i * DECK_VERTICAL_SPACING, 0f);
       }
    }
@@ -54,6 +74,7 @@ public class Deck : MonoBehaviour
       if(_drawPile.Count <= 0) 
          return;
       
-      _playerHand.DrawNextCard();
+      if(TurnSystem.Instance.ActionAvailable)
+         PlayerEvents.CardDrawRequested();
    }
 }

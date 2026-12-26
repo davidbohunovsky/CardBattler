@@ -58,6 +58,7 @@ public class Player : MonoBehaviour
     private void InvokeDeath()
     {
         _animationController.Play("Death");
+        PlayerEvents.PlayerDeath();
     }
     
     #region Attack

@@ -1,12 +1,18 @@
 using System;
 using UnityEngine;
 
-public static class PlayerEvents 
+public static class PlayerEvents
 {
+    public static event Action OnReshuffleRequested;
+    public static event Action OnCardDrawRequested;
    public static event Action<CardData> OnCardPlayed;
-
    public static event Action<int> OnPlayerHit;
+   public static event Action OnPlayerDeath;
+   
    public static void CardPlayed(CardData card) => OnCardPlayed?.Invoke(card);
    
    public static void PlayerHit(int damage) => OnPlayerHit?.Invoke(damage);
+   public static void PlayerDeath() => OnPlayerDeath?.Invoke();
+   public static void CardDrawRequested() => OnCardDrawRequested?.Invoke();
+   public static void  ReshuffleRequested() => OnReshuffleRequested?.Invoke();
 }
