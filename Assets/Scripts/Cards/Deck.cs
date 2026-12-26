@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class Deck : MonoBehaviour
@@ -14,6 +15,8 @@ public class Deck : MonoBehaviour
    
    private void Start()
    {
+      _drawPile = DeckManager.Instance.CurrentDeck.ToList();
+      
       Shuffle();
       DrawDeckVisuals();
    }

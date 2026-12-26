@@ -83,7 +83,7 @@ public class Player : MonoBehaviour
 
         _animationController.Play(card.AnimationString);
         EnemyEvents.EnemyHit(card);
-        
+            
         yield return new WaitForSeconds(1f);
         
         timeElapsed = 0f;

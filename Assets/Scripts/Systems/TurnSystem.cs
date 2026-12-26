@@ -145,7 +145,7 @@ public class TurnSystem : Singleton<TurnSystem>
 
     private void UpdateActionUI()
     {
-        _playerActionsText.text = $"Available Actions: {_availableActions}";
+        _playerActionsText.text = $"Available<br>Actions: {_availableActions}";
     }
     
     #endregion
