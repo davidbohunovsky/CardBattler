@@ -23,9 +23,19 @@ public class Player : MonoBehaviour
 
     private void OnEnable()
     {
+        PlayerEvents.OnPlayerHit += HandlePlayerHit;
         PlayerEvents.OnCardPlayed += HandleCardPlayed;
     }
 
+    private void HandlePlayerHit(int damage)
+    {
+        _health.TakeDamage(damage);
+        if (!_health.IsAlive)
+        {
+            InvokeDeath();
+        }
+    }
+    
     private void HandleCardPlayed(CardData card)
     {
         if (card.AttackPower > 0) // Cardtype == Attack
@@ -41,17 +51,23 @@ public class Player : MonoBehaviour
     
     private void OnDisable()
     {
+        PlayerEvents.OnPlayerHit -= HandlePlayerHit;
         PlayerEvents.OnCardPlayed -= HandleCardPlayed;
     }
 
+    private void InvokeDeath()
+    {
+        _animationController.Play("Death");
+    }
+    
     #region Attack
   
     private void Attack(CardData card)
     {
-        StartCoroutine(PlayerAttackAnimation());
+        StartCoroutine(PlayerAttackAnimation(card));
     }
 
-    private IEnumerator PlayerAttackAnimation()
+    private IEnumerator PlayerAttackAnimation(CardData card)
     {
         var targetPosition = _originalPosition + new Vector3(4f, 0f, 0f);
         float duration = 0.5f;
@@ -63,8 +79,10 @@ public class Player : MonoBehaviour
             timeElapsed += Time.deltaTime;
             yield return null;
         }
-        
+
         _animationController.Play("Attack");
+        EnemyEvents.EnemyHit(card);
+        
         yield return new WaitForSeconds(0.75f);
         
         timeElapsed = 0f;

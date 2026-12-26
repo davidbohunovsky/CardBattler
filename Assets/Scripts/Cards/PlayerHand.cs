@@ -24,6 +24,34 @@ public class PlayerHand : MonoBehaviour
       }
    }
 
+   private void OnEnable()
+   {
+      TurnEvents.OnPlayerTurnStart += EnableHand;
+      TurnEvents.OnPlayerTurnEnd += DisableHand;
+   }
+
+   private void EnableHand()
+   {
+      foreach (var card in _cardsInHand)
+      {
+         card.SetInteractable(true);
+      }
+   }
+
+   private void DisableHand()
+   {
+      foreach (var card in _cardsInHand)
+      {
+         card.SetInteractable(false);
+      }
+   }
+
+   private void OnDisable()
+   {
+      TurnEvents.OnPlayerTurnStart -= EnableHand;
+      TurnEvents.OnPlayerTurnEnd -= DisableHand;
+   }
+
    public void PlayCard(Card card)
    {
       _cardsInHand.Remove(card);
