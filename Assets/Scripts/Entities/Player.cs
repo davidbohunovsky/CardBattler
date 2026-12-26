@@ -96,6 +96,7 @@ public class Player : MonoBehaviour
         }
         
         _playerSprite.transform.position = _originalPosition;
+        PlayerEvents.CardActionCompleted();
         yield return null;
     }
     
@@ -108,6 +109,7 @@ public class Player : MonoBehaviour
         _healVFX.Play();
         _health.HealDamage(card.HealPower);
         PlayerEvents.PlayerHealed();
+        PlayerEvents.CardActionCompleted();
     }
     
     #endregion

@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -14,6 +15,9 @@ public class PlayerHand : MonoBehaviour
    [Header("Config")]
    [SerializeField] private int _startingHandSize = 2;
 
+   [Header("Visuals")] 
+   [SerializeField] private ParticleSystem _cardPlayVFX;
+   
    private List<Card> _cardsInHand = new List<Card>();
 
    private void Start()
@@ -28,14 +32,15 @@ public class PlayerHand : MonoBehaviour
    {
       TurnEvents.OnPlayerTurnStart += EnableHand;
       TurnEvents.OnPlayerTurnEnd += DisableHand;
-
+      
+      PlayerEvents.OnCardActionCompleted += CardActionCompleted;
       PlayerEvents.OnCardDrawRequested += DrawNextCard;
    }
-
-
-
+   
    private void EnableHand()
    {
+      if (!TurnSystem.Instance.ActionAvailable) return;
+      
       foreach (var card in _cardsInHand)
       {
          card.SetInteractable(true);
@@ -55,18 +60,41 @@ public class PlayerHand : MonoBehaviour
       TurnEvents.OnPlayerTurnStart -= EnableHand;
       TurnEvents.OnPlayerTurnEnd -= DisableHand;
       
+      PlayerEvents.OnCardActionCompleted -= CardActionCompleted;
       PlayerEvents.OnCardDrawRequested -= DrawNextCard;
    }
 
+
+   private void CardPlayer(CardData _) => DisableHand();
+
+   private void CardActionCompleted() => EnableHand();
+
+
    public void PlayCard(Card card)
    {
+      StartCoroutine(PlayCardWithDelay(card));
+   }
+   
+   private IEnumerator PlayCardWithDelay(Card card)
+   { 
+      DisableHand();
+      card.IsPlaying = true;
+      
+      var ps = Instantiate(_cardPlayVFX, card.transform.position, Quaternion.identity);
+      ps.Play();
+      Destroy(ps.gameObject, _cardPlayVFX.main.duration + 1f);
+      
       _cardsInHand.Remove(card);
       _discardPile.DiscardCard(card.CardData);
-      Destroy(card.gameObject);
-
-      RepositionCards();
       PlayerEvents.CardPlayed(card.CardData);
+      
+      yield return new WaitForSeconds(0.3f);
+      
+      Destroy(card.gameObject);
+      RepositionCards();
    }
+
+ 
    
    public void DrawNextCard()
    {

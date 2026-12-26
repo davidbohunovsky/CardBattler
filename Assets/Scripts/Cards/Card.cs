@@ -26,6 +26,7 @@ public class Card : MonoBehaviour
     private int _originalSortingGroup;
 
     // Track whenever card is being dragged
+    public bool IsPlaying = false;
     private static bool _isBeingDragged = false;
     
     public CardData CardData { get; private set; }
@@ -94,6 +95,10 @@ public class Card : MonoBehaviour
     private void OnMouseUp()
     {   
         _isBeingDragged = false;
+
+        if (IsPlaying)
+            return;
+        
         _sortingGroup.sortingOrder = _originalSortingGroup;
         transform.localScale = _originalScale;
         transform.localPosition = _originalPosition;

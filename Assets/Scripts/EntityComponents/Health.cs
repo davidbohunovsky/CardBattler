@@ -8,6 +8,8 @@ public class Health : MonoBehaviour
     [SerializeField] private int _totalHealth = 100;
 
     [Header("Graphics")] 
+    [SerializeField] private Flash _flashEffect;
+    [Space(10)]
     [SerializeField] private Slider _value;
     [SerializeField] private TextMeshProUGUI _textValue;
     
@@ -30,6 +32,7 @@ public class Health : MonoBehaviour
 
     public void TakeDamage(int amount)
     {
+        StartCoroutine(_flashEffect.FlashRoutine());
         _currentHealth = Mathf.Clamp(_currentHealth - amount, 0, _totalHealth);
         UpdateUI();
     }

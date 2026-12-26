@@ -253,6 +253,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 41636805}
+  - component: {fileID: 41636808}
   - component: {fileID: 41636807}
   - component: {fileID: 41636806}
   m_Layer: 0
@@ -360,6 +361,20 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &41636808
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 41636804}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 819c3d48b3adff947b4c77a74b294382, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Flash
+  flashColor: {r: 1, g: 0, b: 0, a: 1}
+  flashDuration: 0.2
 --- !u!1 &136670204
 GameObject:
   m_ObjectHideFlags: 0
@@ -423,6 +438,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   _totalHealth: 12
+  _flashEffect: {fileID: 41636808}
   _value: {fileID: 1526468078}
   _textValue: {fileID: 529567561}
 --- !u!1 &320994910
@@ -848,6 +864,55 @@ Transform:
   - {fileID: 1235409321}
   - {fileID: 1984433310}
   - {fileID: 1061532224}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &463325263
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 463325265}
+  - component: {fileID: 463325264}
+  m_Layer: 0
+  m_Name: Global Volume
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &463325264
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 463325263}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.Volume
+  m_IsGlobal: 1
+  priority: 0
+  blendDistance: 0
+  weight: 1
+  sharedProfile: {fileID: 11400000, guid: 0574c4f131ed4cd459a1bb470da1db3e, type: 2}
+--- !u!4 &463325265
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 463325263}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -15.338873, y: -4.0919933, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &529567561 stripped
@@ -1833,6 +1898,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   _totalHealth: 60
+  _flashEffect: {fileID: 1702631925}
   _value: {fileID: 1138004819}
   _textValue: {fileID: 1577274716}
 --- !u!114 &1138004819 stripped
@@ -2591,6 +2657,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1702631922}
+  - component: {fileID: 1702631925}
   - component: {fileID: 1702631923}
   - component: {fileID: 1702631924}
   m_Layer: 0
@@ -2699,6 +2766,20 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1702631925
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1702631921}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 819c3d48b3adff947b4c77a74b294382, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Flash
+  flashColor: {r: 1, g: 0, b: 0, a: 1}
+  flashDuration: 0.2
 --- !u!1001 &1808035639
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2876,6 +2957,7 @@ MonoBehaviour:
   - {fileID: 1557804118}
   - {fileID: 531265029}
   _startingHandSize: 2
+  _cardPlayVFX: {fileID: 2879127014130173995, guid: a48d53da08171f545b710a59c313aafc, type: 3}
 --- !u!1001 &2025393487
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2948,6 +3030,10 @@ PrefabInstance:
     - target: {fileID: 4993584427964578259, guid: aef32a1913bef83478d818ccb6cacf82, type: 3}
       propertyPath: m_Name
       value: Main Camera
+      objectReference: {fileID: 0}
+    - target: {fileID: 5182882230184138444, guid: aef32a1913bef83478d818ccb6cacf82, type: 3}
+      propertyPath: m_RenderPostProcessing
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5252765943028975605, guid: aef32a1913bef83478d818ccb6cacf82, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3084,3 +3170,4 @@ SceneRoots:
   - {fileID: 2025393487}
   - {fileID: 425765864}
   - {fileID: 14955222}
+  - {fileID: 463325265}
