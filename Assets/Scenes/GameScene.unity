@@ -1629,6 +1629,149 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8145866148658856861, guid: 33209159709f83a4e8276651f78cc8f5, type: 3}
   m_PrefabInstance: {fileID: 9144922143282721500}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &921953604
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 921953607}
+  - component: {fileID: 921953606}
+  - component: {fileID: 921953605}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!82 &921953605
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 921953604}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &921953606
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 921953604}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b5511e023021d842a45bc7fef347536, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioManager
+  _playCardSFX: {fileID: 8300000, guid: 72243250fca61734a82a51a0328b40e5, type: 3}
+--- !u!4 &921953607
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 921953604}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &933962052
 GameObject:
   m_ObjectHideFlags: 0
@@ -1767,6 +1910,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DiscardPile
   _cardBackPrefab: {fileID: 738178174878678794, guid: 172d9febd1c9f4542a4511ec03129aca, type: 3}
+  _deck: {fileID: 1235409322}
   _discardPile: []
 --- !u!61 &1061532226
 BoxCollider2D:
@@ -1936,16 +2080,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Deck
   _cardBackPrefab: {fileID: 3160763652327270124, guid: f87f3a1e9a520a54780192ac78034510, type: 3}
+  _discardPile: {fileID: 1061532225}
   _drawPile:
   - {fileID: 11400000, guid: 351e85e1e5de8884c8f790149a3d47b2, type: 2}
   - {fileID: 11400000, guid: 9225947d7f6fd6149917b6f5e6fda2bd, type: 2}
   - {fileID: 11400000, guid: 351e85e1e5de8884c8f790149a3d47b2, type: 2}
   - {fileID: 11400000, guid: 9225947d7f6fd6149917b6f5e6fda2bd, type: 2}
-  - {fileID: 11400000, guid: 351e85e1e5de8884c8f790149a3d47b2, type: 2}
-  - {fileID: 11400000, guid: 351e85e1e5de8884c8f790149a3d47b2, type: 2}
   - {fileID: 11400000, guid: 9225947d7f6fd6149917b6f5e6fda2bd, type: 2}
-  - {fileID: 11400000, guid: 9225947d7f6fd6149917b6f5e6fda2bd, type: 2}
-  - {fileID: 11400000, guid: 351e85e1e5de8884c8f790149a3d47b2, type: 2}
   - {fileID: 11400000, guid: 351e85e1e5de8884c8f790149a3d47b2, type: 2}
 --- !u!61 &1235409323
 BoxCollider2D:
@@ -2940,7 +3081,7 @@ MonoBehaviour:
   - {fileID: 1457081820}
   - {fileID: 1557804118}
   - {fileID: 531265029}
-  _startingHandSize: 5
+  _startingHandSize: 2
 --- !u!1 &1991115352
 GameObject:
   m_ObjectHideFlags: 0
@@ -3118,3 +3259,4 @@ SceneRoots:
   - {fileID: 136670205}
   - {fileID: 9853835}
   - {fileID: 1607801400}
+  - {fileID: 921953607}

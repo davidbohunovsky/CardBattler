@@ -107,6 +107,7 @@ public class Player : MonoBehaviour
     {
         _healVFX.Play();
         _health.HealDamage(card.HealPower);
+        PlayerEvents.PlayerHealed();
     }
     
     #endregion
